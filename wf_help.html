@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+      color: white;
+      padding: 25px 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .header p {
+      opacity: 0.9;
+      font-size: 13px;
+    }
+
+    .content {
+      padding: 30px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1a237e;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .subsection-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #495057;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    .help-text {
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .feature-list li {
+      padding: 10px 0 10px 30px;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .feature-list li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #4caf50;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .step-list {
+      counter-reset: step-counter;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .step-list li {
+      counter-increment: step-counter;
+      padding: 12px 0 12px 40px;
+      position: relative;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .step-list li:before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .info-box {
+      background: #e3f2fd;
+      border-left: 4px solid #2196f3;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 4px;
+    }
+
+    .warning-box {
+      background: #fff3e0;
+      border-left: 4px solid #ff9800;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 4px;
+    }
+
+    .success-box {
+      background: #e8f5e9;
+      border-left: 4px solid #4caf50;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 4px;
+    }
+
+    .code-block {
+      background: #f5f5f5;
+      padding: 12px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+
+    table th {
+      background: #f5f5f5;
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 2px solid #ddd;
+    }
+
+    table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .version-info {
+      text-align: center;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    .version-info p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>❓ Help & Documentation</h1>
+      <p>Quantum Watch Analyzer Pro Guide</p>
+    </div>
+
+    <div class="content">
+      <!-- Getting Started -->
+      <div class="section">
+        <div class="section-title">🚀 Getting Started</div>
+        <div class="help-text">
+          Welcome to Quantum Watch Analyzer Pro! This powerful system helps you analyze watch listings,
+          assess risk, calculate profitability, and make informed buying decisions.
+        </div>
+
+        <div class="subsection-title">Initial Setup</div>
+        <ol class="step-list">
+          <li>Run <strong>Setup / Refresh Structure</strong> from the menu to create all sheets</li>
+          <li>Configure your settings in <strong>⚙️ Settings</strong></li>
+          <li>Import watch listings into the IMPORT sheets</li>
+          <li>Run <strong>Full Sync</strong> to process all data</li>
+          <li>Review results in the <strong>VERDICT</strong> sheet</li>
+        </ol>
+      </div>
+
+      <!-- Features -->
+      <div class="section">
+        <div class="section-title">✨ Key Features</div>
+        <ul class="feature-list">
+          <li><strong>Watch Grading Engine:</strong> Grades watches from A to DOA based on condition</li>
+          <li><strong>Fake Risk Analysis:</strong> Calculates counterfeit probability (0-100 score)</li>
+          <li><strong>Market Velocity:</strong> Estimates how quickly a watch will sell</li>
+          <li><strong>Repair Cost Estimation:</strong> Calculates expected repair expenses</li>
+          <li><strong>Buyback Matching:</strong> Finds best buyback partner and value</li>
+          <li><strong>Deal Classification:</strong> Ranks deals as HOT/SOLID/MARGINAL/PASS</li>
+          <li><strong>MAO Calculator:</strong> Determines Maximum Allowable Offer</li>
+          <li><strong>Smart Messaging:</strong> Generates seller outreach templates</li>
+          <li><strong>Analytics Dashboard:</strong> Comprehensive performance metrics</li>
+        </ul>
+      </div>
+
+      <!-- Workflow -->
+      <div class="section">
+        <div class="section-title">📋 Workflow</div>
+
+        <div class="subsection-title">1. Import Listings</div>
+        <div class="help-text">
+          Add watch listings to one of the import sheets:
+        </div>
+        <ul class="feature-list">
+          <li><strong>IMPORT_CHRONO24:</strong> Listings from Chrono24</li>
+          <li><strong>IMPORT_EBAY:</strong> Listings from eBay</li>
+          <li><strong>IMPORT_FB:</strong> Listings from Facebook Marketplace</li>
+          <li><strong>IMPORT_OTHER:</strong> Listings from other sources</li>
+        </ul>
+
+        <div class="subsection-title">2. Run Analysis</div>
+        <div class="help-text">
+          Click <strong>Run Full Sync</strong> from the menu. The system will:
+        </div>
+        <ol class="step-list">
+          <li>Import new listings to Master Database</li>
+          <li>Analyze condition and grade each watch</li>
+          <li>Calculate fake risk probability</li>
+          <li>Assess market velocity</li>
+          <li>Estimate repair costs</li>
+          <li>Match to buyback partners</li>
+          <li>Generate final verdict with MAO</li>
+        </ol>
+
+        <div class="subsection-title">3. Review Results</div>
+        <div class="help-text">
+          Check the <strong>VERDICT</strong> sheet for complete analysis. Look for:
+        </div>
+        <div class="info-box">
+          <strong>🔥 HOT Deals:</strong> High profit margin, low risk, quick flip potential<br>
+          <strong>✓ SOLID Deals:</strong> Good profit, acceptable risk, reasonable timeframe<br>
+          <strong>⚠️ MARGINAL Deals:</strong> Lower margins, consider only with lowball offer<br>
+          <strong>✗ PASS:</strong> Insufficient profit, too risky, or poor velocity
+        </div>
+      </div>
+
+      <!-- Understanding Grades -->
+      <div class="section">
+        <div class="section-title">📊 Grading System</div>
+        <table>
+          <tr>
+            <th>Grade</th>
+            <th>Description</th>
+            <th>Points</th>
+          </tr>
+          <tr>
+            <td><strong>A</strong></td>
+            <td>Mint/Near Mint - Excellent condition throughout</td>
+            <td>95-100</td>
+          </tr>
+          <tr>
+            <td><strong>A-</strong></td>
+            <td>Excellent - Minor wear only</td>
+            <td>85-94</td>
+          </tr>
+          <tr>
+            <td><strong>B+</strong></td>
+            <td>Very Good - Light wear, well maintained</td>
+            <td>75-84</td>
+          </tr>
+          <tr>
+            <td><strong>B</strong></td>
+            <td>Good - Normal wear for age</td>
+            <td>65-74</td>
+          </tr>
+          <tr>
+            <td><strong>C</strong></td>
+            <td>Fair - Noticeable wear, may need service</td>
+            <td>50-64</td>
+          </tr>
+          <tr>
+            <td><strong>D</strong></td>
+            <td>Poor - Heavy wear, needs repairs</td>
+            <td>35-49</td>
+          </tr>
+          <tr>
+            <td><strong>DOA</strong></td>
+            <td>Dead on Arrival - Not running, parts watch</td>
+            <td>0-34</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Fake Risk -->
+      <div class="section">
+        <div class="section-title">⚠️ Fake Risk Indicators</div>
+        <div class="help-text">
+          The system analyzes multiple factors to assess counterfeit probability:
+        </div>
+
+        <div class="warning-box">
+          <strong>RED (70-100):</strong> Extreme risk - Multiple red flags present. Avoid unless authenticated by expert.
+        </div>
+
+        <div class="info-box">
+          <strong>YELLOW (40-69):</strong> Moderate risk - Some concerns. Verify carefully before purchasing.
+        </div>
+
+        <div class="success-box">
+          <strong>GREEN (0-39):</strong> Low risk - Appears authentic with no major red flags.
+        </div>
+
+        <div class="subsection-title">Risk Factors Analyzed:</div>
+        <ul class="feature-list">
+          <li>Price significantly below market value</li>
+          <li>Reference number inconsistencies</li>
+          <li>Dial or hands issues</li>
+          <li>Poor seller reputation</li>
+          <li>Insufficient photos</li>
+          <li>Suspicious description keywords</li>
+          <li>Stock photos or watermarks</li>
+        </ul>
+      </div>
+
+      <!-- Menu Commands -->
+      <div class="section">
+        <div class="section-title">📂 Menu Commands</div>
+        <table>
+          <tr>
+            <th>Command</th>
+            <th>Description</th>
+          </tr>
+          <tr>
+            <td>Setup / Refresh Structure</td>
+            <td>Create sheets and update headers</td>
+          </tr>
+          <tr>
+            <td>Run Full Sync</td>
+            <td>Import and analyze all new listings</td>
+          </tr>
+          <tr>
+            <td>Rebuild Verdict Sheet</td>
+            <td>Regenerate final verdict with latest data</td>
+          </tr>
+          <tr>
+            <td>Refresh Dashboard</td>
+            <td>Update analytics and metrics</td>
+          </tr>
+          <tr>
+            <td>Open Control Center</td>
+            <td>View system overview and quick actions</td>
+          </tr>
+          <tr>
+            <td>Open Settings</td>
+            <td>Configure profit targets and preferences</td>
+          </tr>
+          <tr>
+            <td>Smart Outreach Generator</td>
+            <td>Create seller negotiation messages</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Tips & Best Practices -->
+      <div class="section">
+        <div class="section-title">💡 Tips & Best Practices</div>
+        <ul class="feature-list">
+          <li>Always verify authenticity before purchasing high-value watches</li>
+          <li>Use the buyback value as a safety net for risky deals</li>
+          <li>Focus on HOT and SOLID deals for best returns</li>
+          <li>Pay attention to market velocity for cash flow planning</li>
+          <li>Factor in repair costs when making offers</li>
+          <li>Track actual results in POST_SALE_TRACKER to refine strategy</li>
+          <li>Set notification email to receive hot deal alerts</li>
+          <li>Review DASHBOARD regularly to monitor performance</li>
+        </ul>
+      </div>
+
+      <!-- About -->
+      <div class="section">
+        <div class="version-info">
+          <h3>⚡⌚ Quantum Watch Analyzer Pro</h3>
+          <p><strong>Version:</strong> 1.0 - Ultimate Edition</p>
+          <p><strong>Build:</strong> Production Grade</p>
+          <p>© 2024 Quantum Watch Analyzer Pro</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

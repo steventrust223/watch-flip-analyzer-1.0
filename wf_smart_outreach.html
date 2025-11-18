@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+      color: white;
+      padding: 25px 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .header p {
+      opacity: 0.9;
+      font-size: 13px;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .section {
+      margin-bottom: 25px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a237e;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .form-select, .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #dee2e6;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    .form-select:focus, .form-input:focus {
+      outline: none;
+      border-color: #667eea;
+      background: white;
+    }
+
+    .template-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .template-btn {
+      padding: 12px;
+      border: 2px solid #dee2e6;
+      background: white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .template-btn:hover {
+      border-color: #667eea;
+      background: #f8f9fa;
+      transform: translateY(-2px);
+    }
+
+    .template-btn.active {
+      border-color: #667eea;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .message-output {
+      background: #f8f9fa;
+      border: 2px solid #dee2e6;
+      border-radius: 6px;
+      padding: 20px;
+      min-height: 150px;
+      font-size: 14px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .watch-info {
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    .watch-info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .watch-info-label {
+      font-weight: 600;
+      color: #1565c0;
+    }
+
+    .watch-info-value {
+      color: #333;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      color: white;
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      animation: slideIn 0.3s;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .alert-danger {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+
+    .tips-box {
+      background: #fff3e0;
+      border-left: 4px solid #ff9800;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .tips-box strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #e65100;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>💬 Smart Outreach Generator</h1>
+      <p>Generate personalized seller messages</p>
+    </div>
+
+    <div class="content">
+      <div id="statusMessages"></div>
+
+      <!-- Watch Selection -->
+      <div class="section">
+        <div class="section-title">1️⃣ Select Watch</div>
+        <div class="form-group">
+          <label class="form-label">Choose Watch</label>
+          <select class="form-select" id="watchSelect" onchange="watchSelected()">
+            <option value="">Loading watches...</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Watch Info Display -->
+      <div id="watchInfo" style="display: none;" class="watch-info">
+        <div class="watch-info-row">
+          <span class="watch-info-label">Brand & Model:</span>
+          <span class="watch-info-value" id="infoModel">-</span>
+        </div>
+        <div class="watch-info-row">
+          <span class="watch-info-label">Ask Price:</span>
+          <span class="watch-info-value" id="infoAskPrice">-</span>
+        </div>
+        <div class="watch-info-row">
+          <span class="watch-info-label">Offer Target:</span>
+          <span class="watch-info-value" id="infoOfferTarget">-</span>
+        </div>
+        <div class="watch-info-row">
+          <span class="watch-info-label">MAO:</span>
+          <span class="watch-info-value" id="infoMAO">-</span>
+        </div>
+      </div>
+
+      <!-- Message Type Selection -->
+      <div class="section">
+        <div class="section-title">2️⃣ Choose Message Type</div>
+        <div class="template-buttons" id="templateButtons">
+          <div class="template-btn" onclick="selectTemplate('NEGOTIATION')">
+            📱 Standard Negotiation
+          </div>
+          <div class="template-btn" onclick="selectTemplate('LOWBALL')">
+            💰 Lowball Offer
+          </div>
+          <div class="template-btn" onclick="selectTemplate('CONDITION_ANGLE')">
+            🔧 Condition-Based
+          </div>
+          <div class="template-btn" onclick="selectTemplate('QUICK_PICKUP')">
+            ⚡ Quick Pickup
+          </div>
+          <div class="template-btn" onclick="selectTemplate('BUNDLE_DISCOUNT')">
+            📦 Bundle Discount
+          </div>
+          <div class="template-btn" onclick="selectTemplate('SERIOUS_BUYER')">
+            ✅ Serious Buyer
+          </div>
+        </div>
+      </div>
+
+      <!-- Message Output -->
+      <div class="section">
+        <div class="section-title">3️⃣ Generated Message</div>
+        <div class="message-output" id="messageOutput">
+          Select a watch and message type to generate your outreach message...
+        </div>
+
+        <div class="button-group">
+          <button class="btn btn-success" onclick="copyMessage()">📋 Copy Message</button>
+          <button class="btn btn-primary" onclick="markContacted()">✓ Mark as Contacted</button>
+        </div>
+      </div>
+
+      <!-- Tips -->
+      <div class="tips-box">
+        <strong>💡 Negotiation Tips:</strong>
+        • Start with your offer target (80% of MAO)<br>
+        • Emphasize cash payment and quick transaction<br>
+        • Be respectful and professional<br>
+        • Mention specific condition concerns to justify lower offer<br>
+        • Always leave room for negotiation
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentWatchID = null;
+    let currentTemplate = null;
+    let currentMessage = null;
+
+    // Load watches on page load
+    window.onload = function() {
+      loadWatches();
+    };
+
+    function loadWatches() {
+      google.script.run
+        .withSuccessHandler(populateWatches)
+        .withFailureHandler(showError)
+        .getWatchList();
+    }
+
+    function populateWatches(watches) {
+      const select = document.getElementById('watchSelect');
+      select.innerHTML = '<option value="">-- Select a watch --</option>';
+
+      watches.forEach(watch => {
+        const option = document.createElement('option');
+        option.value = watch.watchID;
+        option.textContent = watch.display;
+        select.appendChild(option);
+      });
+    }
+
+    function watchSelected() {
+      const watchID = document.getElementById('watchSelect').value;
+
+      if (!watchID) {
+        document.getElementById('watchInfo').style.display = 'none';
+        return;
+      }
+
+      currentWatchID = watchID;
+
+      // Load watch details
+      google.script.run
+        .withSuccessHandler(displayWatchInfo)
+        .withFailureHandler(showError)
+        .getWatchDetails(watchID);
+    }
+
+    function displayWatchInfo(data) {
+      if (!data || !data.watch || !data.verdict) {
+        showStatus('Watch details not available. Make sure the watch has been analyzed.', 'danger');
+        return;
+      }
+
+      document.getElementById('watchInfo').style.display = 'block';
+      document.getElementById('infoModel').textContent =
+        `${data.watch['Brand']} ${data.watch['Model']}`;
+      document.getElementById('infoAskPrice').textContent =
+        formatCurrency(data.watch['Ask Price USD']);
+      document.getElementById('infoOfferTarget').textContent =
+        formatCurrency(data.verdict['Offer Target']);
+      document.getElementById('infoMAO').textContent =
+        formatCurrency(data.verdict['MAO']);
+
+      // If a template is selected, regenerate message
+      if (currentTemplate) {
+        generateMessage(currentTemplate);
+      }
+    }
+
+    function selectTemplate(templateType) {
+      if (!currentWatchID) {
+        showStatus('Please select a watch first!', 'danger');
+        return;
+      }
+
+      currentTemplate = templateType;
+
+      // Update button states
+      document.querySelectorAll('.template-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      // Generate message
+      generateMessage(templateType);
+    }
+
+    function generateMessage(templateType) {
+      showStatus('Generating message...', 'info');
+
+      google.script.run
+        .withSuccessHandler(displayMessage)
+        .withFailureHandler(showError)
+        .generateOutreachMessage(currentWatchID, templateType);
+    }
+
+    function displayMessage(result) {
+      if (!result.success) {
+        showStatus(result.message, 'danger');
+        return;
+      }
+
+      currentMessage = result.message;
+      document.getElementById('messageOutput').textContent = result.message;
+      showStatus('Message generated!', 'success');
+    }
+
+    function copyMessage() {
+      if (!currentMessage) {
+        showStatus('No message to copy!', 'danger');
+        return;
+      }
+
+      // Create temporary textarea
+      const textarea = document.createElement('textarea');
+      textarea.value = currentMessage;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showStatus('Message copied to clipboard!', 'success');
+      } catch (err) {
+        showStatus('Failed to copy. Please copy manually.', 'danger');
+      }
+
+      document.body.removeChild(textarea);
+    }
+
+    function markContacted() {
+      if (!currentWatchID) {
+        showStatus('Please select a watch first!', 'danger');
+        return;
+      }
+
+      if (!confirm('Mark this watch as contacted? This will add it to the Leads Tracker.')) {
+        return;
+      }
+
+      showStatus('Marking as contacted...', 'info');
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          showStatus(result.message, result.success ? 'success' : 'danger');
+        })
+        .withFailureHandler(showError)
+        .markAsContacted(currentWatchID);
+    }
+
+    function formatCurrency(amount) {
+      return '$' + Number(amount).toLocaleString('en-US', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      });
+    }
+
+    function showStatus(message, type) {
+      const container = document.getElementById('statusMessages');
+      const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+      container.innerHTML = `<div class="alert ${alertClass}">${message}</div>`;
+
+      if (type === 'success') {
+        setTimeout(() => {
+          container.innerHTML = '';
+        }, 5000);
+      }
+    }
+
+    function showError(error) {
+      showStatus('Error: ' + error.message, 'danger');
+    }
+  </script>
+</body>
+</html>

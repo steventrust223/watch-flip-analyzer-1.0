@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+      color: white;
+      padding: 25px 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .header p {
+      opacity: 0.9;
+      font-size: 14px;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a237e;
+      margin-bottom: 15px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a237e;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .hot-deal {
+      background: #f1f8e9;
+      border-left: 4px solid #4caf50;
+      padding: 15px;
+      margin-bottom: 12px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .hot-deal:hover {
+      background: #dcedc8;
+    }
+
+    .hot-deal-title {
+      font-weight: 600;
+      color: #1b5e20;
+      margin-bottom: 5px;
+    }
+
+    .hot-deal-details {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 14px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      color: white;
+    }
+
+    .btn-info {
+      background: linear-gradient(135deg, #0093E9 0%, #80D0C7 100%);
+      color: white;
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+    }
+
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .alert-danger {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .no-deals {
+      text-align: center;
+      padding: 30px;
+      color: #999;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⚡⌚ Control Center</h1>
+      <p>Quantum Watch Analyzer Pro - Ultimate Edition</p>
+    </div>
+
+    <div class="content">
+      <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Loading system data...</p>
+      </div>
+
+      <div id="dashboard" style="display: none;">
+        <!-- System Stats -->
+        <div class="section">
+          <div class="section-title">📊 System Overview</div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="totalWatches">0</div>
+              <div class="stat-label">Total Watches</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="hotDeals">0</div>
+              <div class="stat-label">HOT Deals</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="solidDeals">0</div>
+              <div class="stat-label">SOLID Deals</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="totalProfit">$0</div>
+              <div class="stat-label">Total Profit Potential</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hot Deals List -->
+        <div class="section">
+          <div class="section-title">🔥 Hot Deals</div>
+          <div id="hotDealsList"></div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section">
+          <div class="section-title">⚡ Quick Actions</div>
+          <div class="button-group">
+            <button class="btn btn-primary" onclick="runFullSync()">🔄 Run Full Sync</button>
+            <button class="btn btn-success" onclick="rebuildVerdict()">📊 Rebuild Verdict</button>
+            <button class="btn btn-info" onclick="refreshDash()">📈 Refresh Dashboard</button>
+            <button class="btn btn-warning" onclick="exportHot()">💾 Export Hot Deals</button>
+          </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="statusMessages"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Load data on page load
+    window.onload = function() {
+      loadDashboard();
+    };
+
+    function loadDashboard() {
+      google.script.run
+        .withSuccessHandler(displayDashboard)
+        .withFailureHandler(showError)
+        .getControlCenterData();
+    }
+
+    function displayDashboard(data) {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+
+      // Update stats
+      document.getElementById('totalWatches').textContent = data.metrics['Total Watches Analyzed'] || 0;
+      document.getElementById('hotDeals').textContent = data.verdictSummary.hotDeals || 0;
+      document.getElementById('solidDeals').textContent = data.verdictSummary.solidDeals || 0;
+      document.getElementById('totalProfit').textContent = data.metrics['Total Potential Profit'] || '$0';
+
+      // Load hot deals list
+      loadHotDeals();
+    }
+
+    function loadHotDeals() {
+      google.script.run
+        .withSuccessHandler(displayHotDeals)
+        .withFailureHandler(showError)
+        .getHotDealsList();
+    }
+
+    function displayHotDeals(deals) {
+      const container = document.getElementById('hotDealsList');
+
+      if (deals.length === 0) {
+        container.innerHTML = '<div class="no-deals">No hot deals found. Keep analyzing!</div>';
+        return;
+      }
+
+      let html = '';
+      deals.forEach(deal => {
+        html += `
+          <div class="hot-deal">
+            <div class="hot-deal-title">${deal.brand} ${deal.model}</div>
+            <div class="hot-deal-details">
+              <strong>Ask:</strong> ${deal.askPrice} |
+              <strong>Offer Target:</strong> ${deal.offerTarget} |
+              <strong>Profit:</strong> ${deal.profit} (${deal.margin})<br>
+              <strong>Grade:</strong> ${deal.grade} |
+              <strong>Velocity:</strong> ${deal.velocity} |
+              <strong>Risk:</strong> ${deal.riskScore}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function runFullSync() {
+      showStatus('Running full sync...', 'info');
+      google.script.run
+        .withSuccessHandler(() => {
+          showStatus('Sync complete! Reloading data...', 'success');
+          setTimeout(loadDashboard, 2000);
+        })
+        .withFailureHandler(showError)
+        .runFullSync();
+    }
+
+    function rebuildVerdict() {
+      showStatus('Rebuilding verdict sheet...', 'info');
+      google.script.run
+        .withSuccessHandler(() => {
+          showStatus('Verdict sheet rebuilt!', 'success');
+          setTimeout(loadDashboard, 2000);
+        })
+        .withFailureHandler(showError)
+        .rebuildVerdictSheet();
+    }
+
+    function refreshDash() {
+      showStatus('Refreshing dashboard...', 'info');
+      google.script.run
+        .withSuccessHandler(() => {
+          showStatus('Dashboard refreshed!', 'success');
+          setTimeout(loadDashboard, 2000);
+        })
+        .withFailureHandler(showError)
+        .refreshDashboard();
+    }
+
+    function exportHot() {
+      showStatus('Exporting hot deals...', 'info');
+      google.script.run
+        .withSuccessHandler((result) => {
+          showStatus(result.message, result.success ? 'success' : 'danger');
+        })
+        .withFailureHandler(showError)
+        .exportHotDealsToNewSheet();
+    }
+
+    function showStatus(message, type) {
+      const container = document.getElementById('statusMessages');
+      const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+      container.innerHTML = `<div class="alert ${alertClass}">${message}</div>`;
+
+      setTimeout(() => {
+        container.innerHTML = '';
+      }, 5000);
+    }
+
+    function showError(error) {
+      showStatus('Error: ' + error.message, 'danger');
+    }
+  </script>
+</body>
+</html>
